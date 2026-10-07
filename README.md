@@ -1,5 +1,8 @@
 # BudgetProof
 
+[![CI](https://github.com/yogigodaraa/budgetproof/actions/workflows/ci.yml/badge.svg)](https://github.com/yogigodaraa/budgetproof/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 BudgetProof is an income, expense, GST, tax, debt, merchant, and categorisation dashboard built with Next.js.
 
 This public repository contains the app code and extraction scripts only. Personal financial data, raw statements, generated datasets, local environment files, and deployment configuration are intentionally ignored.
@@ -23,3 +26,7 @@ npm run lint
 npm run build
 npm audit --omit=dev
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
