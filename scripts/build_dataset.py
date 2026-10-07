@@ -225,8 +225,8 @@ def main():
     txns.sort(key=lambda t: t["date"])
 
     # --- resolve people names across the whole feed ---
-    # Done in one pass over every year at once, because "H Singh" can only be
-    # matched to "Harvinder Singh" if both are in view. Names that clean to
+    # Done in one pass over every year at once, because "J Lee" can only be
+    # matched to "Jordan Lee" if both are in view. Names that clean to
     # nothing (payment notes, "Other Bank") stop being people at all.
     SPECIAL = {"Remitly (international transfer)", "Self (own accounts)"}
     raw_names = {t["counterparty"] for t in txns
