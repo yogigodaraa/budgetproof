@@ -3,13 +3,13 @@
 
 Bank descriptions name the same person several ways -- "JANE SMITH",
 "J SMITH", "Mr Alex Smith" -- and often run a payment note straight on
-after the name ("- AMIT Gift"). This resolves those to a single display name.
+after the name ("- ALEX Gift"). This resolves those to a single display name.
 
 Two stages:
   1. clean_name()  strips honorifics and trailing payment notes.
   2. canonical_map() merges an initial + surname into the full name when
      exactly ONE full name matches that surname and initial. Where two people
-     share both (A Sharma -> Arsh or Alok Sharma) it merges nothing and reports
+     share both (A Smith -> Alex or Amy Smith) it merges nothing and reports
      the ambiguity, because guessing would silently misattribute money.
 
 MANUAL_ALIAS holds pairs the user confirmed that no rule could infer. Keep the
@@ -49,7 +49,7 @@ def clean_name(raw: str) -> str | None:
             break
         if not re.fullmatch(r"[A-Z']{1,}", w):
             break
-        if not out or out[-1] != w:     # "AMIT AMIT" -> "AMIT"
+        if not out or out[-1] != w:     # "ALEX ALEX" -> "ALEX"
             out.append(w)
         if len(out) == 3:              # no real name here runs longer
             break
@@ -106,7 +106,7 @@ def canonical_map(names) -> tuple[dict[str, str], list[str]]:
             resolved[raw] = MANUAL_ALIAS[c]
             continue
         parts = c.split()
-        # "A SHARMA" -> the only full name with surname SHARMA starting with A
+        # "A SMITH" -> the only full name with surname SMITH starting with A
         if len(parts) == 2 and len(parts[0]) == 1:
             cands = full.get((parts[-1], parts[0]), set())
             if len(cands) == 1:

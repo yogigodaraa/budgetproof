@@ -61,7 +61,7 @@ SKIP_PREFIXES = ("Statement", "AccountNumber", "Page", "Date", "Transaction", "E
 
 # Older statements print the page header as separate words that land on the
 # same line band as the first transaction of the page, e.g.
-#     (Page 3 of 14) 06 6134 11196441 Account Number Fast Transfer From - AMIT
+#     (Page 3 of 14) 06 2000 12345678 Account Number Fast Transfer From - ALEX
 # The transaction is real, so the header is stripped off the front rather than
 # the whole line being skipped.
 HEADER_WORDS = {"Your", "Statement", "(Page", "Page", "of", "Account",

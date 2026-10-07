@@ -3,9 +3,17 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [prod]
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
+  # Check name "check" is required by the main-branch ruleset; keep it stable.
   check:
     runs-on: ubuntu-latest
     steps:
